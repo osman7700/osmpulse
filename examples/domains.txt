@@ -1,0 +1,3 @@
+# Example names only. Replace these with exact names approved for your audit.
+mail.example.test
+service.example.test

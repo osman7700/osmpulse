@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=77.0.3", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "osmpulse"
+version = "0.3.0"
+description = "SOC-focused domain intelligence and investigation toolkit"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "OsmPulse Contributors"}]
+dependencies = [
+  "dnspython>=2.9.2",
+  "rich>=13.7.1",
+  "python-dotenv>=1.0.1"
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0", "ruff>=0.4.0", "bandit>=1.7.8", "mypy>=1.10.0"]
+
+[project.scripts]
+osmpulse = "osmpulse.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["build", "dist"]
